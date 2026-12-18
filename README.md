@@ -281,6 +281,12 @@ can query and evaluate it directly.
 - The stemmer is deliberately simple and English-only.
 - Extractive mode returns one sentence. It can't combine facts from two places, which is
   exactly what the LLM mode is for.
+- The extractive abstain rule is easy to fool. "Who is the CEO?" is declined, but "Who is the CEO
+  of Kestrel Dynamics?" gets an unrelated sentence about the company, because the company name
+  alone covers more than 25% of the question's weight. On the labelled question set in
+  [rag-eval-mcp](https://github.com/sahariya-divyansh/rag-eval-mcp) it declines only 1 of 6
+  unanswerable questions. Raising the threshold refuses more of them, but it also starts
+  refusing questions it could answer. An LLM is much better at saying "not in the documents".
 - Everything is held in memory, which is fine up to roughly 100k chunks.
 
 ## License
