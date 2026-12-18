@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragscratch"
+version = "0.1.0"
+description = "Retrieval-augmented generation built from first principles: chunking, BM25, LSA embeddings, hybrid search and grounded answers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Divyansh Sahariya" }]
+keywords = ["rag", "retrieval", "bm25", "information-retrieval", "llm", "question-answering"]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ragscratch = "ragscratch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
